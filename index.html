@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarasha Khurana</title>
+<link rel="icon" type="image/jpg" href="imgs/logo2.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper: #f2f3ef;
+    --paper-2: #ebece6;
+    --ink: #1c1e1b;
+    --ink-soft: #4a4d47;
+    --muted: #82867d;
+    --hairline: #d9dbd2;
+    --accent: #2f5d8a;
+    --accent-soft: #6e7bb8;
+    --accent-warm: #b8748a;
+    --max: 840px;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding: 96px 24px 64px;
+  }
+
+  /* ---------- eyebrow / hero ---------- */
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:20px;
+  }
+
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:clamp(38px, 7vw, 54px);
+    line-height:1.05;
+    letter-spacing:-0.015em;
+    margin:0 0 36px;
+  }
+
+  .depth-rule{
+    width:64px;
+    height:3px;
+    margin:22px 0 22px;
+    background:linear-gradient(90deg, var(--accent), var(--accent-soft), var(--accent-warm));
+    border-radius:2px;
+  }
+
+  .tagline{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:19px;
+    color:var(--ink-soft);
+    margin:0 0 40px;
+  }
+
+  .bio{
+    display:flex;
+    gap:28px;
+    align-items:flex-start;
+    margin-bottom:8px;
+  }
+
+  .bio img{
+    width:208px;
+    height:208px;
+    object-fit:cover;
+    border-radius:8px;
+    flex-shrink:0;
+    filter:grayscale(15%);
+  }
+
+  .bio p{
+    margin:0 0 16px;
+    color:var(--ink-soft);
+    font-size:15.5px;
+  }
+
+  .bio p:last-child{ margin-bottom:0; }
+
+  .links-row{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:28px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+  }
+
+  .links-row a{
+    position:relative;
+    color:var(--accent);
+    padding-bottom:2px;
+    border-bottom:1px solid transparent;
+    transition:border-color .18s ease;
+  }
+  .links-row a:hover{ border-color:var(--accent); }
+
+  /* ---------- sections ---------- */
+
+  section{
+    margin-top:72px;
+    opacity:0;
+    transform:translateY(10px);
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  section.in-view{ opacity:1; transform:none; }
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:28px;
+  }
+
+  .section-head h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:22px;
+    margin:0;
+    white-space:nowrap;
+  }
+
+  .section-head .rule{
+    flex:1;
+    height:1px;
+    background:var(--hairline);
+  }
+
+  /* ---------- news ---------- */
+
+  .news-item{
+    display:flex;
+    gap:16px;
+    padding:12px 0;
+    border-bottom:1px solid var(--hairline);
+    font-size:14.5px;
+  }
+  .news-item:last-child{ border-bottom:none; }
+
+  .news-extra{ display:none; }
+  .news-extra.expanded{ display:block; }
+
+  .news-toggle{
+    margin-top:16px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--accent);
+    background:none;
+    border:none;
+    padding:0;
+    cursor:pointer;
+    border-bottom:1px solid rgba(47,93,138,0.3);
+  }
+  .news-toggle:hover{ border-color:var(--accent); }
+
+  .news-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--muted);
+    flex-shrink:0;
+    width:52px;
+    padding-top:2px;
+  }
+
+  .news-text{ color:var(--ink-soft); }
+  .news-text a{ color:var(--accent); border-bottom:1px solid rgba(47,93,138,0.3); }
+  .news-text a:hover{ border-color:var(--accent); }
+  .news-text strong{ color:var(--ink); font-weight:500; }
+
+  /* ---------- publications ---------- */
+
+  .pub{
+    display:flex;
+    gap:20px;
+    padding:22px 0;
+    border-bottom:1px solid var(--hairline);
+  }
+  .pub:last-child{ border-bottom:none; }
+
+  .pub-thumb{
+    width:118px;
+    height:88px;
+    object-fit:cover;
+    border-radius:4px;
+    flex-shrink:0;
+    background:var(--paper-2);
+    margin-top:2px;
+  }
+
+  .pub-body{ min-width:0; }
+
+  .pub-title{
+    font-size:15.5px;
+    font-weight:500;
+    color:var(--ink);
+    margin-bottom:6px;
+    line-height:1.4;
+  }
+
+  .pub-authors{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin-bottom:4px;
+  }
+  .pub-authors .me{ color:var(--ink); font-weight:500; }
+
+  .pub-venue{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--accent);
+    margin-bottom:10px;
+  }
+
+  .pub-links{
+    display:flex;
+    gap:14px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+  }
+  .pub-links a{
+    color:var(--muted);
+    border-bottom:1px solid transparent;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .pub-links a:hover{ color:var(--accent); border-color:var(--accent); }
+
+  /* ---------- misc ---------- */
+
+  .note{
+    font-size:14px;
+    color:var(--ink-soft);
+    margin-top:8px;
+  }
+  .note a{ color:var(--accent); border-bottom:1px solid rgba(47,93,138,0.3); }
+  .note a:hover{ border-color:var(--accent); }
+
+  footer{
+    max-width:var(--max);
+    margin:80px auto 0;
+    padding:24px 24px 40px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+    border-top:1px solid var(--hairline);
+  }
+
+  @media (max-width:480px){
+    .wrap{ padding:64px 20px 48px; }
+    .bio{ flex-direction:column; }
+    .bio img{ width:150px; height:150px; }
+    .pub-thumb{ width:80px; height:60px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    section{ opacity:1; transform:none; transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <h1>Tarasha Khurana</h1>
+
+  <div class="bio">
+    <img src="imgs/tkhurana.jpg" alt="Tarasha Khurana" />
+    <div>
+      <p>I work on perception problems for Optimus, Tesla's humanoid robot. I completed my PhD in Robotics at CMU with <a href="https://cs.cmu.edu/~deva" target="_blank" style="color:var(--accent); border-bottom:1px solid rgba(47,93,138,0.3);">Prof. Deva Ramanan</a>. My research focus is broadly on spatiotemporal 4D scene understanding and its applications.</p>
+      <p>Previously, I did my Masters in Robotics at CMU and my Bachelors in Computer Engineering at the <a href="http://nsit.ac.in" target="_blank" style="color:var(--accent); border-bottom:1px solid rgba(47,93,138,0.3);">University of Delhi</a>. I've also spent some time at the Boston Dynamics AI Institute, Google Research, Argo AI, and Staqu Technologies.</p>
+      <p>I am a trained <a href="https://youtu.be/Pt4O8AXjexU?si=deWt_FIZfTlWiOGs&t=39" target="_blank" style="color:var(--accent); border-bottom:1px solid rgba(47,93,138,0.3);">Kathak</a> dancer and Hindustani classical vocalist. I love <a href="gallery.html" style="color:var(--accent); border-bottom:1px solid rgba(47,93,138,0.3);">baking, taking care of plants, and hiking</a>.</p>
+    </div>
+  </div>
+
+  <div class="links-row">
+    <a href="pdf/cv.pdf" target="_blank">CV &rarr;</a>
+    <a href="https://scholar.google.com/citations?user=yoAzi_MAAAAJ&sortby=pubdate" target="_blank">Google Scholar &rarr;</a>
+    <a href="mailto:tkhurana@alumni.cmu.edu">tkhurana@alumni.cmu.edu &rarr;</a>
+  </div>
+
+  <section id="news">
+    <div class="section-head"><h2>News</h2><div class="rule"></div></div>
+
+    <div class="news-item"><div class="news-date">10/25</div><div class="news-text">I started at Tesla. The energy around is <em>electric</em>!</div></div>
+    <div class="news-item"><div class="news-date">09/25</div><div class="news-text">I defended my PhD thesis! Recording is available <a href="https://www.youtube.com/watch?v=6Fmo0uYFlEU" target="_blank">here</a> and draft is <a href="https://www.ri.cmu.edu/publications/towards-4d-perception-with-foundational-priors/" target="_blank">here</a>.</div></div>
+    <div class="news-item"><div class="news-date">09/25</div><div class="news-text"><strong>Kaihua</strong>'s work <strong>CogNVS</strong> was accepted at NeurIPS '25! He is looking for PhD positions.</div></div>
+    <div class="news-item"><div class="news-date">06/25</div><div class="news-text"><strong>Zihan</strong>'s work on sparse-view reconstruction was accepted to ICCV '25!</div></div>
+    <div class="news-item"><div class="news-date">06/25</div><div class="news-text">I was selected for the CVPR 2025 Doctoral Consortium. A summary of my PhD work is <a href="https://drive.google.com/file/d/13cpcqhEMKjdT9pl71D9PiinVUXrOcDRf/view?usp=share_link" target="_blank">here</a>.</div></div>
+
+    <div class="news-extra" id="news-extra">
+    <div class="news-item"><div class="news-date">04/25</div><div class="news-text">I gave a guest lecture in CMU's 16-720: Introduction to Computer Vision. Slides are <a href="https://drive.google.com/file/d/1M8PSkbqgLYGe93-YeW228K3-eKulaMil/view?usp=sharing" target="_blank">here</a>.</div></div>
+    <div class="news-item"><div class="news-date">02/25</div><div class="news-text"><strong>Kaihua</strong>'s work on video amodal segmentation was accepted at CVPR '25!</div></div>
+    <div class="news-item"><div class="news-date">12/24</div><div class="news-text">Our workshop on 4D Vision: Modeling the Dynamic World was accepted at CVPR '25. I'm serving as the Program Chair.</div></div>
+    <div class="news-item"><div class="news-date">03/24</div><div class="news-text">We launched the 2nd iteration of the Argoverse2.0 Occupancy Forecasting Challenge.</div></div>
+    <div class="news-item"><div class="news-date">02/24</div><div class="news-text">I'll be at the Boston Dynamics AI Institute this summer.</div></div>
+    <div class="news-item"><div class="news-date">08/23</div><div class="news-text">I was chosen as a Rising Star in EECS!</div></div>
+    <div class="news-item"><div class="news-date">07/23</div><div class="news-text">I gave a talk on building 4D foundation models at Waabi AI.</div></div>
+    <div class="news-item"><div class="news-date">06/23</div><div class="news-text">We are all set to organize the Argoverse2.0 Challenges at CVPR 2023!</div></div>
+    <div class="news-item"><div class="news-date">03/23</div><div class="news-text">Our work on 4D occupancy forecasting was accepted to CVPR 2023!</div></div>
+    <div class="news-item"><div class="news-date">07/22</div><div class="news-text">Detecting Invisible People was covered by NBC Universal.</div></div>
+    <div class="news-item"><div class="news-date">01/22</div><div class="news-text">I'll be at Google Research this summer, working with Alireza Fathi and Cordelia Schmid!</div></div>
+    <div class="news-item"><div class="news-date">07/21</div><div class="news-text">My favorite work, Detecting Invisible People, was accepted to ICCV '21!</div></div>
+    <div class="news-item"><div class="news-date">04/21</div><div class="news-text">I accepted CMU's PhD offer for Fall '21.</div></div>
+    </div>
+
+    <button class="news-toggle" id="news-toggle" onclick="toggleNews()">See more &darr;</button>
+  </section>
+
+  <section id="work">
+    <div class="section-head"><h2>Selected Work</h2><div class="rule"></div></div>
+
+    <div class="pub">
+      <img class="pub-thumb" src="imgs/cognvs.gif" alt="" loading="lazy" />
+      <div class="pub-body">
+      <div class="pub-title">Reconstruct, Inpaint, Finetune: Dynamic Novel-view Synthesis from Monocular Videos</div>
+      <div class="pub-authors">Kaihua Chen*, <span class="me">Tarasha Khurana*</span>, Deva Ramanan</div>
+      <div class="pub-venue">NeurIPS &rsquo;25</div>
+      <div class="pub-links">
+        <a href="https://arxiv.org/pdf/2507.12646" target="_blank">pdf</a>
+        <a href="https://cog-nvs.github.io" target="_blank">project page</a>
+        <a href="https://github.com/Kaihua-Chen/cog-nvs" target="_blank">code</a>
+      </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <img class="pub-thumb" src="imgs/sparse-4drecon.gif" alt="" loading="lazy" />
+      <div class="pub-body">
+      <div class="pub-title">MonoFusion: Sparse-view 4D Reconstruction via Monocular Fusion</div>
+      <div class="pub-authors">Zihan Wang, Jeff Tan, <span class="me">Tarasha Khurana*</span>, Neehar Peri*, Deva Ramanan</div>
+      <div class="pub-venue">ICCV &rsquo;25</div>
+      <div class="pub-links">
+        <a href="https://arxiv.org/abs/2507.23782" target="_blank">pdf</a>
+        <a href="https://github.com/Z1hanW/MonoFusion" target="_blank">code</a>
+      </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <img class="pub-thumb" src="imgs/diffusion-vas.gif" alt="" loading="lazy" />
+      <div class="pub-body">
+      <div class="pub-title">Using Diffusion Priors for Video Amodal Segmentation</div>
+      <div class="pub-authors">Kaihua Chen, Deva Ramanan, <span class="me">Tarasha Khurana</span></div>
+      <div class="pub-venue">CVPR &rsquo;25</div>
+      <div class="pub-links">
+        <a href="https://arxiv.org/abs/2412.04623" target="_blank">pdf</a>
+        <a href="https://diffusion-vas.github.io" target="_blank">project page</a>
+        <a href="https://github.com/Kaihua-Chen/diffusion-vas" target="_blank">code</a>
+      </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <img class="pub-thumb" src="imgs/depthforecasting.gif" alt="" loading="lazy" />
+      <div class="pub-body">
+      <div class="pub-title">Predicting Long-horizon Futures by Conditioning on Geometry and Time</div>
+      <div class="pub-authors"><span class="me">Tarasha Khurana</span>, Deva Ramanan</div>
+      <div class="pub-venue">arXiv 2404.11554, 2024</div>
+      <div class="pub-links">
+        <a href="https://arxiv.org/abs/2404.11554" target="_blank">pdf</a>
+        <a href="depthforecasting/index.html" target="_blank">project page</a>
+      </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <img class="pub-thumb" src="imgs/tao_amodal.gif" alt="" loading="lazy" />
+      <div class="pub-body">
+      <div class="pub-title">TAO-Amodal: A Benchmark for Tracking any Object Amodally</div>
+      <div class="pub-authors">Cheng-Yen Hseih, Kaihua Chen, Achal Dave, <span class="me">Tarasha Khurana</span>, Deva Ramanan</div>
+      <div class="pub-venue">arXiv 2312.12433, 2023</div>
+      <div class="pub-links">
+        <a href="https://arxiv.org/abs/2312.12433" target="_blank">pdf</a>
+        <a href="https://tao-amodal.github.io" target="_blank">project page</a>
+        <a href="https://github.com/WesleyHsieh0806/TAO-Amodal" target="_blank">code</a>
+      </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <img class="pub-thumb" src="imgs/4doccupancy.gif" alt="" loading="lazy" />
+      <div class="pub-body">
+      <div class="pub-title">Point Cloud Forecasting as a Proxy for 4D Occupancy Forecasting</div>
+      <div class="pub-authors"><span class="me">Tarasha Khurana</span>, Peiyun Hu, David Held, Deva Ramanan</div>
+      <div class="pub-venue">CVPR &rsquo;23</div>
+      <div class="pub-links">
+        <a href="https://arxiv.org/abs/2302.13130" target="_blank">pdf</a>
+        <a href="ff4d/index.html" target="_blank">project page</a>
+        <a href="https://github.com/tarashakhurana/4d-occ-forecasting" target="_blank">code</a>
+      </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <img class="pub-thumb" src="imgs/occupancy.gif" alt="" loading="lazy" />
+      <div class="pub-body">
+      <div class="pub-title">Differentiable Raycasting for Self-supervised Planning</div>
+      <div class="pub-authors"><span class="me">Tarasha Khurana*</span>, Peiyun Hu*, Achal Dave, Jason Ziglar, David Held, Deva Ramanan</div>
+      <div class="pub-venue">ECCV &rsquo;22</div>
+      <div class="pub-links">
+        <a href="https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136980349.pdf" target="_blank">pdf</a>
+        <a href="ff3d.html" target="_blank">project page</a>
+        <a href="https://github.com/tarashakhurana/emergent-occ-forecasting" target="_blank">code</a>
+      </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <img class="pub-thumb" src="imgs/taomasks.gif" alt="" loading="lazy" />
+      <div class="pub-body">
+      <div class="pub-title">BURST: A Benchmark for Unifying Object Recognition, Segmentation and Tracking in Videos</div>
+      <div class="pub-authors">Ali Athar, Jonathon Luiten, Paul Voigtlaender, <span class="me">Tarasha Khurana</span>, Achal Dave, Bastian Leibe, Deva Ramanan</div>
+      <div class="pub-venue">WACV 2023</div>
+      <div class="pub-links">
+        <a href="https://arxiv.org/abs/2209.12118" target="_blank">arXiv</a>
+        <a href="https://github.com/Ali2500/BURST-benchmark" target="_blank">benchmark &amp; API</a>
+      </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <img class="pub-thumb" src="imgs/invisible.gif" alt="" loading="lazy" />
+      <div class="pub-body">
+      <div class="pub-title">Detecting Invisible People</div>
+      <div class="pub-authors"><span class="me">Tarasha Khurana</span>, Achal Dave, Deva Ramanan</div>
+      <div class="pub-venue">ICCV &rsquo;21</div>
+      <div class="pub-links">
+        <a href="https://arxiv.org/abs/2012.08419" target="_blank">arXiv</a>
+        <a href="invisible.html" target="_blank">project page</a>
+        <a href="https://github.com/tarashakhurana/detecting-invisible-people" target="_blank">code</a>
+      </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <img class="pub-thumb" src="imgs/tao.gif" alt="" loading="lazy" />
+      <div class="pub-body">
+      <div class="pub-title">TAO: A Large-Scale Benchmark for Tracking Any Object</div>
+      <div class="pub-authors">Achal Dave, <span class="me">Tarasha Khurana</span>, Pavel Tokmakov, Cordelia Schmid, Deva Ramanan</div>
+      <div class="pub-venue">ECCV &rsquo;20 &middot; Spotlight</div>
+      <div class="pub-links">
+        <a href="https://arxiv.org/abs/2005.10356" target="_blank">arXiv</a>
+        <a href="http://taodataset.org" target="_blank">project page</a>
+        <a href="http://taodataset.org/workshop/" target="_blank">workshop</a>
+        <a href="https://github.com/TAO-Dataset/tao" target="_blank">dataset</a>
+      </div>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<footer>&copy; Tarasha Khurana 2026</footer>
+
+<script>
+  function toggleNews(){
+    const extra = document.getElementById('news-extra');
+    const btn = document.getElementById('news-toggle');
+    const expanded = extra.classList.toggle('expanded');
+    btn.textContent = expanded ? 'See less \u2191' : 'See more \u2193';
+  }
+
+  const sections = document.querySelectorAll('section');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    sections.forEach(s => io.observe(s));
+  } else {
+    sections.forEach(s => s.classList.add('in-view'));
+  }
+</script>
+
+</body>
+</html>

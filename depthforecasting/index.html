@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="Predicting Long-horizon Futures by Conditioning on Geometry and Time">
+  <meta property="og:title" content="Predicting Long-horizon Futures by Conditioning on Geometry and Time">
+  <meta property="og:description" content="Predicting Long-horizon Futures by Conditioning on Geometry and Time">
+  <meta property="og:image" content="https://diverse-geometries.github.io/static/images/open_graph.png">
+  <meta property="twitter:title" content="Predicting Long-horizon Futures by Conditioning on Geometry and Time">
+  <meta property="twitter:description" content="Predicting Long-horizon Futures by Conditioning on Geometry and Time">
+  <meta property="twitter:image" content="https://diverse-geometries.github.io/static/images/open_graph.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="keywords" content="forecasting, diffusion">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predicting Long-horizon Futures by Conditioning on Geometry and Time</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D65ZW4CJYF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-D65ZW4CJYF');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/theme-override.css">
+
+  <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script> -->
+  <script src="./static/js/jquery-3.6.4.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/lazy.js"></script>
+  <script src="./static/js/faster.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-2 publication-title">Predicting Long-horizon Futures by Conditioning on Geometry and Time</h1>
+            <div class="is-size-5 publication-authors">
+               <span class="author-block">
+                    <a href="http://www.cs.cmu.edu/~tkhurana"> Tarasha Khurana </a>  and
+               </span>
+                <span class="author-block">
+                      <a href="http://www.cs.cmu.edu/~deva"> Deva Ramanan </a>
+                </span>
+                <br>
+            </div>
+            <div class="is-size-5 publication-authors">
+               <span class="author-block">
+                    Carnegie Mellon University
+               </span>
+                <br>
+            </div>
+            <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2404.11554"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <!-- Video Link. -->
+              <span class="link-block">
+                <a href="https://youtu.be/WxqtbBWcsyQ"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-youtube"></i>
+                  </span>
+                  <span>Video</span>
+                </a>
+              </span>
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href="https://github.com/tarashakhurana"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code (coming soon)</span>
+                  </a>
+              </span>
+            </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<br/>
+<section class="hero is-light is-small">
+  <div class="hero-body">
+    <div class="container">
+    <div class="columns is-centered has-text-centered">
+        <h2 class="title is-3">TL;DR</h2>
+    </div>
+    </div>
+  <p style="margin-top: 30px; text-align: center; margin-bottom: -15px;">
+     We learn to forecast diverse and long-horizon future geometries.
+    <br> We use only 1000 pseudo-depth sequences of in-the-wild dynamic scenes to do this using 2D diffusion models.
+  </div>
+</section>
+
+<style>
+    .video-grid-onecol {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr); /* Two columns */
+        gap: 10px; /* Gap between videos */
+        width: 55%; /* Set the container width to 60% */
+        margin: 0 auto; /* Center the container horizontally */
+    }
+
+    .video-grid-onecol video {
+        width: 100%; /* Videos fill the container width */
+        height: auto;
+    }
+</style>
+
+        <br/>
+
+<section>
+  <div class="hero-body">
+    <div class="container">
+      <div class="video-grid-onecol">
+          <video muted playsinline autoplay loop preload="auto">
+              <source src="static/videos/grid_mixedsampling_kenburns.mp4" type="video/mp4">
+          </video>
+      </div>
+    </div>
+  </div>
+  <div class="columns is-centered has-text-centered">
+      <div class="column is-three-fifths">
+        <div class="content has-text-centered">
+                        <p>Given three <font color="gray"><b>past</b></font> pseudo-depth frames, our method can generate an arbitrary frame in <font color="blue"><b>future</b></font>, queried by a future frame timestamp.
+                            Here, we show long-horizon forecasting predictions from our method for upto 10s in future (10 frames at 1FPS) on the TAO dataset.</p>
+        </div>
+      </div>
+  </div>
+</section>
+
+
+<br>
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Our work explores the task of generating future sensor observations conditioned on the past. We are motivated by `predictive coding' concepts from neuroscience as well as robotic applications such as self-driving vehicles. Predictive video modeling is challenging because the future may be multi-modal and learning at scale remains computationally expensive for video processing. To address both challenges, our key insight is to leverage the large-scale pretraining of image diffusion models which can handle multi-modality. We repurpose image models for video prediction by conditioning on new frame timestamps. Such models can be trained with videos of both static and dynamic scenes. To allow them to be trained with modestly-sized datasets, we introduce invariances by factoring out illumination and texture by forcing the model to predict (pseudo) depth, readily obtained for in-the-wild videos via off-the-shelf monocular depth networks. In fact, we show that simply modifying networks to predict grayscale pixels already improves the accuracy of video prediction. Given the extra controllability with timestamp conditioning, we propose sampling schedules that work better than the traditional autoregressive and hierarchical sampling strategies. Motivated by probabilistic metrics from the object forecasting literature, we create a benchmark for video prediction on a diverse set of videos spanning indoor and outdoor scenes and a large vocabulary of objects. Our experiments illustrate the effectiveness of learning to condition on timestamps, and show the importance of predicting the future with invariant modalities.
+        </p>
+        </div>
+      </div>
+    </div>
+    <br>
+    <!-- Paper video. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Video</h2>
+        <div class="publication-video">
+          <a id="overview_video"></a>
+        <iframe width="805" height="604" src="https://www.youtube.com/embed/WxqtbBWcsyQ" title="Predicting long-horizon futures by conditioning on geometry and time" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<br/>
+<br/>
+
+<section>
+  <div class="columns is-centered has-text-centered">
+    <h2 class="title is-3"> Diverse futures </h2>
+  </div>
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+    <div class="column is-four-fifths">
+      <div class="content has-text-justified">
+            <p>Since we use a diffusion model which can learn the multi-modal distribution of possible futures, we can sample multiple futures given the same input.
+            Here, we show 5 different futures given the same input. <font color="gray"><b>Gray</b></font>: past input, <font color="blue"><b>Blue</b></font>: future predictions.</p>
+      </div>
+    </div>
+</div>
+</div>
+
+</section>
+</br>
+
+<section class="hero is-light is-small">
+<div class="hero-body">
+  <div class="container">
+    <div class="carousel-extra-padding">
+      <div id="results-carousel" class="carousel results-carousel">
+        <div class="item item-lab-coat">
+          <video class="carousel-video" id="lab-coat" controls muted loop playsinline width="100%" height="100%" data-src="./static/videos/Charades_PJUM0_ksamples.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-swing">
+          <video class="carousel-video" id="swing" controls muted loop playsinline width="100%" height="100%" data-src="./static/videos/HACS_Painting_furniture_v_xNxxM-OOMfw_scene_0_0-1910_ksamples.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-car-roundabout">
+          <video class="carousel-video" id="car-roundabout" controls muted loop playsinline width="100%" height="100%" data-src="./static/videos/HACS_Raking_leaves_v_iSjk42F0rvM_ksamples.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-lab-coat">
+          <video class="carousel-video" id="lab-coat" controls muted loop playsinline width="100%" height="100%" data-src="./static/videos/Charades_9M48H_ksamples.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<br>
+<br>
+<br>
+<br>
+
+<section>
+  <div class="columns is-centered has-text-centered">
+    <h2 class="title is-3"> Comparison between sampling schedules </h2>
+  </div>
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+    <div class="column is-four-fifths">
+      <div class="content has-text-justified">
+            <p>Since our diffusion model conditions on a continuous valued timestamp, we can generate sequences of future depth in multiple ways.
+              Traditionally, autoregressive and hierarchical sampling have been the most widely used, but we show two more ways to sample the future: with direct and mixed sampling.
+              Mixed sampling performs the best. From left to right, we show autoregressive, hierarchical, direct and mixed sampling. <font color="gray"><b>Gray</b></font>: past input, <font color="blue"><b>Blue</b></font>: future predictions.</p>
+      </div>
+    </div>
+</div>
+</div>
+
+</section>
+
+<br>
+
+<section class="hero is-light is-small">
+<div class="hero-body">
+  <div class="container">
+    <div class="carousel-extra-padding">
+      <div id="results-carousel" class="carousel results-carousel">
+        <div class="item item-lab-coat">
+          <video class="carousel-video" id="lab-coat" controls muted loop playsinline width="100%" height="100%" data-src="./static/videos/Charades_1410C_allsampling.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-swing">
+          <video class="carousel-video" id="swing" controls muted loop playsinline width="100%" height="100%" data-src="./static/videos/AVA_D8Vhxbho1fY_scene_8_128633-130030_allsampling.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-car-roundabout">
+          <video class="carousel-video" id="car-roundabout" controls muted loop playsinline width="100%" height="100%" data-src="./static/videos/ArgoVerse_84c35ea7-1a99-3a0c-a3ea-c5915d68acbc_allsampling.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-lab-coat">
+          <video class="carousel-video" id="lab-coat" controls muted loop playsinline width="100%" height="100%" data-src="./static/videos/Charades_1410C_allsampling.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-swing">
+          <video class="carousel-video" id="swing" controls muted loop playsinline width="100%" height="100%" data-src="./static/videos/AVA_D8Vhxbho1fY_scene_8_128633-130030_allsampling.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-car-roundabout">
+          <video class="carousel-video" id="car-roundabout" controls muted loop playsinline width="100%" height="100%" data-src="./static/videos/ArgoVerse_84c35ea7-1a99-3a0c-a3ea-c5915d68acbc_allsampling.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<br>
+<section class="section" id="Acknowledgements">
+      <div class="container is-max-desktop content">
+        <h2 class="title is-3">Acknowledgements</h2>
+        We thank Nupur Kumari and Jason Zhang for insightful comments on this work. Tarasha Khurana is supported by a funding from Bosch Research.
+      </div>
+    </section>
+<section class="section" id="BibTeX">
+      <div class="container is-max-desktop content">
+        <h2 class="title is-3">BibTeX</h2>
+        <pre><code>@misc{khurana2024predicting,
+          title={{Predicting Long-horizon Futures by Conditioning on Geometry and Time}},
+          author={Tarasha Khurana and Deva Ramanan},
+          year={2024},
+          eprint={2404.11554},
+          archivePrefix={arXiv},
+          primaryClass={cs.CV}
+      }
+</code></pre>
+      </div>
+    </section>
+
+<footer class="footer">
+  <div align="center" class="container">
+    <div class="columns is-centered">
+        <div class="content">
+            This website is borrowed from <a href="https://omnimotion.github.io">Omnimotion</a>.
+        </div>
+      </div>
+    </div>
+</footer>
+
+
+</body>
+</html>

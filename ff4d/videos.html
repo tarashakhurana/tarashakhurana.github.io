@@ -1,0 +1,195 @@
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <link rel="StyleSheet" href="css/projects.css" type="text/css" media="all">
+  <link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet">
+  <title>Point Cloud Forecasting as a Proxy for Occupancy Forecasting</title>
+  <style>body{ background: #ffffff; }</style>
+</head>
+
+<body>
+
+  <div class="content content-title" style="text-align: center">
+    <h1>Point Cloud Forecasting as a Proxy for Occupancy Forecasting</h1>
+    <h3>Video Versions of Paper Figures</h3>
+  </div>
+
+  <div class="content">
+        <div style="text-align: center; padding-bottom:20px">
+            <h3>Figure 1</h3>
+        </div>
+        <table width=1000px style="text-align: center">
+                <tr>
+                    <td>Historical LiDAR Sweeps</td>
+                    <td>Future 4D Occupancy</td>
+                    <td>Rendered Point Clouds</td>
+                </tr>
+        </table>
+    <figure style="font-style: italic; font-weight: normal; margin: 0px; padding: 0px; border: 0px">
+        <video autoplay="" loop="" muted="" playsinline="" width="1000">
+            <source src="vids/figure_1.mp4" type="video/mp4">
+        </video>
+        <table width=1000px style="text-align: center; padding-bottom: 20px">
+                <tr>
+                        <td>t = {-T, ..., 0}</td>
+                        <td>t = {1, ..., T}</td>
+                        <td>t = {1, ..., T}</td>
+                </tr>
+        </table>
+      <figcaption>
+        <b>Motivation.</b> We focus on the problem of scene perception and forecasting for autonomous systems. As traditional methods rely on costly human annotations, we look towards emerging self-supervisable and scalable tasks such as point cloud forecasting. However, we argue that the formulation of point cloud forecasting unnecessarily focuses on learning the sensor extrinsics and intrinsics as part of predicting future point clouds, whereas the only physical quantity of central importance to autonomous perception is future <b>spacetime 4D occupancy</b>. We recast the task as that of 4D occupancy forecasting and show how using the same data as point cloud forecasting, one can learn a meaningful and generic intermediate quantity -- future spacetime 4D occupancy.
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="content">
+        <div style="text-align: center; padding-bottom:20px">
+            <h3>Figure 3</h3>
+        </div>
+        <table width=1000px style="text-align: center">
+                <tr>
+                    <td>Historical LiDAR Sweeps</td>
+                    <td>Future 4D Occupancy</td>
+                    <td>Rendered Point Clouds</td>
+                    <td>Groundtruth Point Clouds</td>
+                </tr>
+        </table>
+    <figure style="font-style: italic; font-weight: normal; margin: 0px; padding: 0px; border: 0px">
+        <video autoplay="" loop="" muted="" playsinline="" width="1000" style="padding-bottom: 20px">
+            <source src="vids/figure_3.mp4" type="video/mp4">
+        </video>
+        <img src="figs/figure_3_footer.png" width="1000px" style="padding-bottom: 20px">
+      <figcaption>
+        <b>High-level overview of the proposed approach.</b> Instead of directly predicting future point clouds by observing a set of historical point clouds, we take a geometric perspective on this problem and instead forecast a generic intermediate 3D occupancy-like quantity within a bounded volume. Known sensor extrinsics and intrinsics are an input to our method, which is different from how classical point cloud forecasting is formulated. We argue that this factorization is sensible as an autonomous agent plans its own motion and has access to sensor information. Please refer to our supplement for architectural details.
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="content">
+        <div style="text-align: center; padding-bottom:20px">
+            <h3>Figure 6</h3>
+        </div>
+        <table width=1000px style="text-align: center">
+                <tr>
+                    <td width=200px>Groundtruth</td>
+                    <td width=200px>SPFNet-U</td>
+                    <td width=200px>S2Net-U</td>
+                    <td width=200px>Raytracing</td>
+                    <td width=200px>Ours (Point clouds)</td>
+                    <td width=200px>Ours (Occupancy)</td>
+                </tr>
+        </table>
+    <figure style="font-style: italic; font-weight: normal; margin: 0px; padding: 0px; border: 0px">
+        <video autoplay="" loop="" muted="" playsinline="" width="1000" style="padding-bottom: 20px">
+            <source src="vids/figure_6.mp4" type="video/mp4">
+        </video>
+      <figcaption>
+        <b>Qualitative results.</b> We compare the point cloud forecasts of S2Net and SPFNet on the nuScenes dataset with our approach on three different sequences at different time horizon. Our forecasts look significantly crisper than the baselines. This demonstrates the benefit of learning to forecast spacetime 4D occupancy with sensor intrinsics and extrinsics factored out. We also visualize the forecasted 4D occupancy at the corresponding future timestamps. We visualize a render of this learnt occupancy and the color encodes height along the z-axis. In these videos, notice how the static scene geometry warps over time in the predictions of S2Net and SPFNet, but is preserved in our forecasts.
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="content">
+        <div style="text-align: center; padding-bottom:20px">
+            <h3>Figure 1 (supplement)</h3>
+        </div>
+        <table width=1000px style="text-align: center">
+                <tr>
+                    <td width=200px>Groundtruth</td>
+                    <td width=200px>SPFNet-M</td>
+                    <td width=200px>S2Net-M</td>
+                    <td width=200px>Raytracing</td>
+                    <td width=200px>Ours (Point clouds)</td>
+                    <td width=200px>Ours (Occupancy)</td>
+                </tr>
+        </table>
+    <figure style="font-style: italic; font-weight: normal; margin: 0px; padding: 0px; border: 0px">
+        <video autoplay="" loop="" muted="" playsinline="" width="1000" style="padding-bottom: 20px">
+            <source src="vids/supp_fig1.mp4" type="video/mp4">
+        </video>
+      <figcaption>
+            We plot the above results again but with points from S2Net and SPFNet below a recommended mask threshold of 0.05 filtered out. This corresponds to the third and fourth rows in Table 1 in the main draft. Notice that most of the high confidence points for both methods lie close to the ego-vehicle and on the ground plane.
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="content">
+        <div style="text-align: center; padding-bottom:20px">
+            <h3>Figure 2 (supplement)</h3>
+        </div>
+        <table width=1000px style="text-align: center">
+                <tr>
+                    <td width=200px>Groundtruth</td>
+                    <td width=200px>ST3DCNN</td>
+                    <td width=200px>Raytracing</td>
+                    <td width=200px>Ours (Point clouds)</td>
+                    <td width=200px>Ours (Occupancy)</td>
+                </tr>
+        </table>
+    <figure style="font-style: italic; font-weight: normal; margin: 0px; padding: 0px; border: 0px">
+        <video autoplay="" loop="" muted="" playsinline="" width="1000" style="padding-bottom: 20px">
+            <source src="vids/supp_fig2.mp4" type="video/mp4">
+        </video>
+      <figcaption>
+        Qualitative results on KITTI-Odometry on three different sequences at different time horizons. We compare the point cloud forecasts of ST3DCNN (retrained for 1s an 3s forecasting) and the ray tracing baseline. We see that this SOTA is qualitatively more geometry-aware than the SOTA on nuScenes. However, our method is still more reflective of the true rigid geometry of the underlying world. We visualize a render of this learnt occupancy and the color encodes height along the z-axis.
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="content">
+        <div style="text-align: center; padding-bottom:20px">
+            <h3>Figure 7</h3>
+        </div>
+        <table width=1000px style="text-align: center">
+                <tr>
+                    <td width=250px>Future Occupancy</td>
+                    <td width=250px>nuScenes LiDAR</td>
+                    <td width=250px>KITTI LiDAR</td>
+                    <td width=250px>ArgoVerse2.0 LiDAR</td>
+                </tr>
+        </table>
+    <figure style="font-style: italic; font-weight: normal; margin: 0px; padding: 0px; border: 0px">
+        <video autoplay="" loop="" muted="" playsinline="" width="1000" style="padding-bottom: 20px">
+            <source src="vids/figure_7.mp4" type="video/mp4">
+        </video>
+      <figcaption>
+        <b> New Intrinsic View Synthesis.</b> We show how to simulate different LiDARs' ray patterns on top of the same learned occupancy grid. In this case, the future occupancy is predicted with historic LiDAR data scanned by nuScenes LiDAR, which is a Velodyne HDL32E. First, we show the rendered point cloud under the native setting (nuscenes LiDAR). Then, we show the rendered point cloud for KITTI LiDAR, which is a Velodyne HDL64E and has 2x as many beams than the previous one. Finally, we have the rendered point cloud for ArgoVerse2.0 LiDAR, which consists of 2 VLP-32C stacked on top of each other. The fact that we can forecast occupancy on top of data captured by one type of sensor and use it to simulate future data for different sensors shows the benefits of factoring out sensor intrinsics. This also highlights the generalization capability of the forecasted occupancy.
+      </figcaption>
+    </figure>
+  </div>
+
+
+  <div class="content">
+        <div style="text-align: center; padding-bottom:20px">
+            <h3>Figure 8</h3>
+        </div>
+        <table width=1000px style="text-align: center">
+                <tr>
+                    <td width=150px></td>
+                    <td width=425px>Reference RGB frame at t = 0s</td>
+                    <td width=425px>Novel-view Depth Synthesis</td>
+                </tr>
+        </table>
+    <figure style="font-style: italic; font-weight: normal; margin: 0px; padding: 0px; border: 0px">
+        <table width=1000px style="padding-bottom: 20px">
+          <tr>
+            <td><img src="figs/figure_8_trajectory.png" height=290px></td>
+            <td><img src="figs/figure_8_reference.png" height=290px></td>
+            <td>
+                <video autoplay="" loop="" muted="" playsinline="" height="290">
+                    <source src="vids/figure_8.mp4" type="video/mp4">
+                </video>
+            </td>
+          </tr>
+        </table>
+      <figcaption>
+        <b>New Extrinsic View Synthesis.</b> Dense depth maps rendered from the predicted future 4D occupancy from novel viewpoints. To render these depth maps, we take a novel future trajectory of the egovehicle. Placing the camera at each of these locations, always facing forward into the voxel grid (shown in the future dotted red trajectory on the left), gives us a camera coordinate system in which we can shoot rays from the camera center to every pixel in the image, and further beyond into the 4D occupancy volume. Every pixel represents the expected depth along its ray. The RGB image at t=0s is shown as reference and is not used in this rendering. For the depth maps, darker is closer, brighter is farther. Depth on sky regions is untrustworthy as no returns are received for this region from the LiDAR sensor.
+      </figcaption>
+    </figure>
+  </div>
+
+
+</html>
+
