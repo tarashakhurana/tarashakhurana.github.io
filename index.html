@@ -165,21 +165,14 @@
   }
   .news-item:last-child{ border-bottom:none; }
 
-  .news-extra{ display:none; }
-  .news-extra.expanded{ display:block; }
-
-  .news-toggle{
-    margin-top:16px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12.5px;
-    color:var(--accent);
-    background:none;
-    border:none;
-    padding:0;
-    cursor:pointer;
-    border-bottom:1px solid rgba(47,93,138,0.3);
+  .news-scroll{
+    max-height:260px;
+    overflow-y:auto;
+    padding-right:12px;
+    border-bottom:1px solid var(--hairline);
+    scrollbar-width:thin;
+    scrollbar-color:var(--hairline) transparent;
   }
-  .news-toggle:hover{ border-color:var(--accent); }
 
   .news-date{
     font-family:'IBM Plex Mono', monospace;
@@ -194,6 +187,14 @@
   .news-text a{ color:var(--accent); border-bottom:1px solid rgba(47,93,138,0.3); }
   .news-text a:hover{ border-color:var(--accent); }
   .news-text strong{ color:var(--ink); font-weight:500; }
+
+  /* ---------- office hours ---------- */
+
+  .oh-note{ margin:40px 0 0; color:var(--ink-soft); font-size:15.5px; }
+  .oh-note + section{ margin-top:48px; }
+  .oh-note a{ color:var(--accent); border-bottom:1px solid rgba(47,93,138,0.3); }
+  .oh-note a:hover{ border-color:var(--accent); }
+  .oh-highlight{ color:#c0392b; font-weight:600; }
 
   /* ---------- publications ---------- */
 
@@ -306,16 +307,18 @@
     <a href="mailto:tkhurana@alumni.cmu.edu">tkhurana@alumni.cmu.edu &rarr;</a>
   </div>
 
+  <p class="oh-note">I hold <span class="oh-highlight">pro bono office hours</span> for MS / PhD application guidance, choosing between industry and academia after a PhD, or simply scoping your next project or research direction &mdash; especially for folks from underrepresented groups. <a href="mailto:tkhurana@alumni.cmu.edu?subject=%5BPRO-BONO%5D%20">Email me</a> with [PRO-BONO] in the subject line.</p>
+
   <section id="news">
     <div class="section-head"><h2>News</h2><div class="rule"></div></div>
 
+    <div class="news-scroll">
     <div class="news-item"><div class="news-date">10/25</div><div class="news-text">I started at Tesla. The energy around is <em>electric</em>!</div></div>
     <div class="news-item"><div class="news-date">09/25</div><div class="news-text">I defended my PhD thesis! Recording is available <a href="https://www.youtube.com/watch?v=6Fmo0uYFlEU" target="_blank">here</a> and draft is <a href="https://www.ri.cmu.edu/publications/towards-4d-perception-with-foundational-priors/" target="_blank">here</a>.</div></div>
     <div class="news-item"><div class="news-date">09/25</div><div class="news-text"><strong>Kaihua</strong>'s work <strong>CogNVS</strong> was accepted at NeurIPS '25! He is looking for PhD positions.</div></div>
     <div class="news-item"><div class="news-date">06/25</div><div class="news-text"><strong>Zihan</strong>'s work on sparse-view reconstruction was accepted to ICCV '25!</div></div>
     <div class="news-item"><div class="news-date">06/25</div><div class="news-text">I was selected for the CVPR 2025 Doctoral Consortium. A summary of my PhD work is <a href="https://drive.google.com/file/d/13cpcqhEMKjdT9pl71D9PiinVUXrOcDRf/view?usp=share_link" target="_blank">here</a>.</div></div>
 
-    <div class="news-extra" id="news-extra">
     <div class="news-item"><div class="news-date">04/25</div><div class="news-text">I gave a guest lecture in CMU's 16-720: Introduction to Computer Vision. Slides are <a href="https://drive.google.com/file/d/1M8PSkbqgLYGe93-YeW228K3-eKulaMil/view?usp=sharing" target="_blank">here</a>.</div></div>
     <div class="news-item"><div class="news-date">02/25</div><div class="news-text"><strong>Kaihua</strong>'s work on video amodal segmentation was accepted at CVPR '25!</div></div>
     <div class="news-item"><div class="news-date">12/24</div><div class="news-text">Our workshop on 4D Vision: Modeling the Dynamic World was accepted at CVPR '25. I'm serving as the Program Chair.</div></div>
@@ -330,8 +333,6 @@
     <div class="news-item"><div class="news-date">07/21</div><div class="news-text">My favorite work, Detecting Invisible People, was accepted to ICCV '21!</div></div>
     <div class="news-item"><div class="news-date">04/21</div><div class="news-text">I accepted CMU's PhD offer for Fall '21.</div></div>
     </div>
-
-    <button class="news-toggle" id="news-toggle" onclick="toggleNews()">See more &darr;</button>
   </section>
 
   <section id="work">
@@ -482,13 +483,6 @@
 <footer>&copy; Tarasha Khurana 2026</footer>
 
 <script>
-  function toggleNews(){
-    const extra = document.getElementById('news-extra');
-    const btn = document.getElementById('news-toggle');
-    const expanded = extra.classList.toggle('expanded');
-    btn.textContent = expanded ? 'See less \u2191' : 'See more \u2193';
-  }
-
   const sections = document.querySelectorAll('section');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
