@@ -7,7 +7,7 @@
 <link rel="icon" type="image/jpg" href="imgs/logo2.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -235,10 +235,12 @@
 
   .pub-venue{
     font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    color:var(--accent);
+    font-size:13.5px;
+    font-weight:600;
+    color:#c0392b;
     margin-bottom:10px;
   }
+  .pub-venue.preprint{ color:var(--accent); }
 
   .pub-links{
     display:flex;
@@ -313,6 +315,8 @@
     <div class="section-head"><h2>News</h2><div class="rule"></div></div>
 
     <div class="news-scroll">
+    <div class="news-item"><div class="news-date">12/26</div><div class="news-text"><strong>Kaihua</strong>'s work on hierarchical diffusion, <strong>WanAR</strong>, was accepted to ICLR '27!</div></div>
+    <div class="news-item"><div class="news-date">12/26</div><div class="news-text"><strong>Mehar</strong>'s work <strong>MapSplat</strong> was accepted to 3DV '27!</div></div>
     <div class="news-item"><div class="news-date">10/25</div><div class="news-text">I started at Tesla. The energy around is <em>electric</em>!</div></div>
     <div class="news-item"><div class="news-date">09/25</div><div class="news-text">I defended my PhD thesis! Recording is available <a href="https://www.youtube.com/watch?v=6Fmo0uYFlEU" target="_blank">here</a> and draft is <a href="https://www.ri.cmu.edu/publications/towards-4d-perception-with-foundational-priors/" target="_blank">here</a>.</div></div>
     <div class="news-item"><div class="news-date">09/25</div><div class="news-text"><strong>Kaihua</strong>'s work <strong>CogNVS</strong> was accepted at NeurIPS '25! He is looking for PhD positions.</div></div>
@@ -337,6 +341,59 @@
 
   <section id="work">
     <div class="section-head"><h2>Selected Work</h2><div class="rule"></div></div>
+
+    <div class="pub">
+      <img class="pub-thumb" src="imgs/slap.gif" alt="" loading="lazy" />
+      <div class="pub-body">
+      <div class="pub-title">SLAP: Predicting Semantic Latents for Robust and Efficient World-Action Models</div>
+      <div class="pub-authors">Yiming Gong, Peter Schaldenbrand, Sandeep S. Zachariah, Kaihua Chen, <span class="me">Tarasha Khurana</span>, Deva Ramanan</div>
+      <div class="pub-venue preprint">Under review</div>
+      <div class="pub-links">
+        <a href="https://arxiv.org/abs/2612.24777" target="_blank">pdf</a>
+        <a href="https://nickgong1.github.io/slap-project/" target="_blank">project page</a>
+        <a href="https://github.com/nickgong1/SLAP" target="_blank">code</a>
+      </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <img class="pub-thumb" src="imgs/genmap.gif" alt="" loading="lazy" />
+      <div class="pub-body">
+      <div class="pub-title">GenMap: Scaling Feed-Forward 3D Reconstruction with Video Generative Priors</div>
+      <div class="pub-authors">Qi Wu, <span class="me">Tarasha Khurana</span>, Deva Ramanan, Khiem Vuong</div>
+      <div class="pub-venue preprint">Under review</div>
+      <div class="pub-links">
+        <a href="https://arxiv.org/abs/2612.22925" target="_blank">pdf</a>
+        <a href="https://gen-map.github.io" target="_blank">project page</a>
+        <a href="https://github.com/szqwu/GenMap" target="_blank">code</a>
+      </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <img class="pub-thumb" src="imgs/wanar.gif" alt="" loading="lazy" />
+      <div class="pub-body">
+      <div class="pub-title">Hierarchical Diffusion for Camera-controlled Autoregressive Video Generation</div>
+      <div class="pub-authors">Kaihua Chen, Yiming Gong, Deva Ramanan, <span class="me">Tarasha Khurana</span></div>
+      <div class="pub-venue">ICLR &rsquo;27</div>
+      <div class="pub-links">
+        <a href="https://arxiv.org/abs/2610.37983" target="_blank">pdf</a>
+        <a href="https://kaihua-chen.github.io/wanar_fixar/" target="_blank">project page</a>
+      </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <img class="pub-thumb" src="imgs/mapsplat.gif" alt="" loading="lazy" />
+      <div class="pub-body">
+      <div class="pub-title">MapSplat: Feed-Forward Geometry Beyond Visible Surfaces</div>
+      <div class="pub-authors">Mehar Khurana, Nikhil Keetha, Khiem Vuong, Marcel Schreiber, <span class="me">Tarasha Khurana</span>, Deva Ramanan</div>
+      <div class="pub-venue">3DV &rsquo;27</div>
+      <div class="pub-links">
+        <a href="https://meharkhurana03.github.io/mapsplat/" target="_blank">project page</a>
+      </div>
+      </div>
+    </div>
 
     <div class="pub">
       <img class="pub-thumb" src="imgs/cognvs.gif" alt="" loading="lazy" />
@@ -384,7 +441,7 @@
       <div class="pub-body">
       <div class="pub-title">Predicting Long-horizon Futures by Conditioning on Geometry and Time</div>
       <div class="pub-authors"><span class="me">Tarasha Khurana</span>, Deva Ramanan</div>
-      <div class="pub-venue">arXiv 2404.11554, 2024</div>
+      <div class="pub-venue preprint">arXiv 2404.11554, 2024</div>
       <div class="pub-links">
         <a href="https://arxiv.org/abs/2404.11554" target="_blank">pdf</a>
         <a href="depthforecasting/index.html" target="_blank">project page</a>
@@ -397,7 +454,7 @@
       <div class="pub-body">
       <div class="pub-title">TAO-Amodal: A Benchmark for Tracking any Object Amodally</div>
       <div class="pub-authors">Cheng-Yen Hseih, Kaihua Chen, Achal Dave, <span class="me">Tarasha Khurana</span>, Deva Ramanan</div>
-      <div class="pub-venue">arXiv 2312.12433, 2023</div>
+      <div class="pub-venue preprint">arXiv 2312.12433, 2023</div>
       <div class="pub-links">
         <a href="https://arxiv.org/abs/2312.12433" target="_blank">pdf</a>
         <a href="https://tao-amodal.github.io" target="_blank">project page</a>
@@ -439,7 +496,7 @@
       <div class="pub-body">
       <div class="pub-title">BURST: A Benchmark for Unifying Object Recognition, Segmentation and Tracking in Videos</div>
       <div class="pub-authors">Ali Athar, Jonathon Luiten, Paul Voigtlaender, <span class="me">Tarasha Khurana</span>, Achal Dave, Bastian Leibe, Deva Ramanan</div>
-      <div class="pub-venue">WACV 2023</div>
+      <div class="pub-venue">WACV &rsquo;23</div>
       <div class="pub-links">
         <a href="https://arxiv.org/abs/2209.12118" target="_blank">arXiv</a>
         <a href="https://github.com/Ali2500/BURST-benchmark" target="_blank">benchmark &amp; API</a>
